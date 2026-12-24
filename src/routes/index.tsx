@@ -8,6 +8,7 @@ import {
 import { useEffect, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { LeadForm } from "@/components/LeadForm";
+import { ParrvaResults } from "@/components/ParrvaResults";
 import heroBgAsset from "@/assets/hero-stock-market.jpg.asset.json";
 const withBase = (u: string) => import.meta.env.BASE_URL.replace(/\/$/, "") + u;
 const heroBg = { url: withBase(heroBgAsset.url) };
@@ -92,6 +93,7 @@ function Landing() {
       <NavBar />
       <Hero />
       <Philosophy />
+      <ParrvaResults />
 
       <WhoFor />
       <IndiaStory />
