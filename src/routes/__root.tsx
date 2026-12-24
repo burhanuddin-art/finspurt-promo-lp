@@ -87,8 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Fortune 20 — Long-Term Equity Portfolio for Disciplined Wealth Creation" },
       { name: "twitter:description", content: "Fortune 20 is a research-driven, long-term equity advisory portfolio built around business quality and compounding. Designed for disciplined investors." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b2f622c0-2b2b-4722-be98-b1e3900becd1/id-preview-19ee2dd5--5668b0c2-e734-40c0-a768-fabd1aea0f93.lovable.app-1781161978783.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b2f622c0-2b2b-4722-be98-b1e3900becd1/id-preview-19ee2dd5--5668b0c2-e734-40c0-a768-fabd1aea0f93.lovable.app-1781161978783.png" },
+      { property: "og:image", content: "https://promo.finspurt.com/og-image.png" },
+      { name: "twitter:image", content: "https://promo.finspurt.com/og-image.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

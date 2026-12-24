@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { submitLead } from "@/lib/lead-submit";
 import { useEffect, useState } from "react";
 import { Check, ChevronLeft } from "lucide-react";
 import { LEAD_STORAGE_KEY, LEAD_USER_KEY, type PendingLead } from "@/lib/lead-attribution";
@@ -139,17 +140,9 @@ function ThankYouPage() {
         source: "Fortune 20 Landing",
         ts: new Date().toISOString(),
       };
-      void fetch("/api/public/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      })
-        .then(async (res) => {
-          if (!res.ok) {
-            const text = await res.text().catch(() => "");
-            console.error("[lead] submit failed", res.status, text);
-          }
+      void submitLead(payload)
+        .then((res) => {
+          if (!res.ok) console.error("[lead] submit failed", res.error);
         })
         .catch((err) => {
           console.error("[lead] submit error", err);
