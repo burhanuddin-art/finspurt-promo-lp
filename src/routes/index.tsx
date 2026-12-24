@@ -9,7 +9,8 @@ import { useEffect, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { LeadForm } from "@/components/LeadForm";
 import heroBgAsset from "@/assets/hero-stock-market.jpg.asset.json";
-const heroBg = { url: heroBgAsset.url };
+const withBase = (u: string) => import.meta.env.BASE_URL.replace(/\/$/, "") + u;
+const heroBg = { url: withBase(heroBgAsset.url) };
 
 import indiaGrowthImg from "@/assets/india-growth.jpg";
 import finspurtLogo from "@/assets/finspurt-logo-v4.avif.asset.json";
@@ -114,7 +115,7 @@ function NavBar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/90 backdrop-blur-xl border-b border-border" : "bg-transparent"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-5">
         <a href="#top" className="flex shrink-0 items-center gap-2">
-          <img src={finspurtLogo.url} alt="Finspurt" className="h-auto w-28 sm:w-32" />
+          <img src={withBase(finspurtLogo.url)} alt="Finspurt" className="h-auto w-28 sm:w-32" />
         </a>
         <a href="#lead" className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground shadow-[0_10px_30px_-14px_oklch(0.28_0.055_160/0.6)] transition hover:opacity-90 sm:gap-2 sm:px-5 sm:py-3 sm:text-sm">
           Get 20 Such Stocks <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -391,7 +392,7 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[0.8fr_1.4fr_1.2fr]">
           <div>
-            <img src={finspurtLogo.url} alt="Finspurt" className="h-auto w-40" />
+            <img src={withBase(finspurtLogo.url)} alt="Finspurt" className="h-auto w-40" />
           </div>
           <div>
             <h3 className="text-sm font-bold tracking-[0.08em] text-foreground">

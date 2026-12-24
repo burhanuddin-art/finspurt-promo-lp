@@ -5,7 +5,8 @@ import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 
 const PORT = 4789;
 const srv = spawn("node", [".output/server/index.mjs"], { env: { ...process.env, PORT: String(PORT), HOST: "127.0.0.1" }, stdio: "inherit" });
-const base = `http://127.0.0.1:${PORT}`;
+const BASE = (process.env.PAGES_BASE || "/").replace(/\/$/, "");
+const base = `http://127.0.0.1:${PORT}` + BASE;
 for (let i = 0; i < 60; i++) { try { await fetch(base + "/"); break; } catch { await new Promise(r => setTimeout(r, 250)); } }
 rmSync("dist", { recursive: true, force: true });
 cpSync(".output/public", "dist", { recursive: true });
