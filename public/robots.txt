@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you
+Disallow: /api/
+
+# Ads crawlers must always get full access to the landing page
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+Sitemap: https://promo.finspurt.com/sitemap.xml
